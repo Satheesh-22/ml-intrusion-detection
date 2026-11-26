@@ -1,0 +1,4 @@
+model,clean_detection_rate,fgsm_detection_rate,fgsm_evasion_rate,fgsm_detection_drop,pgd_detection_rate,pgd_evasion_rate,pgd_detection_drop
+random_forest,1.0,,,,,,
+xgboost,1.0,,,,,,
+mlp,1.0,1.0,0.0,0.0,1.0,0.0,0.0

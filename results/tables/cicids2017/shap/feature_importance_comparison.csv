@@ -1,0 +1,21 @@
+model,feature,mean_abs_shap
+random_forest,attack_type,0.21622437337110856
+random_forest,Bwd Packet Length Std,0.023310706269827654
+random_forest,Destination Port,0.017971953415354843
+random_forest,Average Packet Size,0.01796615270948327
+random_forest,Total Length of Bwd Packets,0.01582374471708309
+random_forest,Subflow Bwd Bytes,0.015433227923519512
+random_forest,Avg Bwd Segment Size,0.013928607230414721
+random_forest,Packet Length Variance,0.013842926321161745
+random_forest,Packet Length Std,0.013231930056257193
+random_forest,Init_Win_bytes_backward,0.0129342288123892
+xgboost,attack_type,11.118989944458008
+xgboost,Bwd Packet Length Std,1.007856011390686
+xgboost,Average Packet Size,0.6414478421211243
+xgboost,Destination Port,0.358178973197937
+xgboost,Init_Win_bytes_backward,0.3461686074733734
+xgboost,Fwd Packet Length Max,0.29252374172210693
+xgboost,Bwd Header Length,0.2117224484682083
+xgboost,Bwd Packet Length Mean,0.14075767993927002
+xgboost,Max Packet Length,0.10397273302078247
+xgboost,Init_Win_bytes_forward,0.09155759960412979

@@ -1,0 +1,21 @@
+feature,mean_abs_shap
+attack_type,11.11899
+Bwd Packet Length Std,1.007856
+Average Packet Size,0.64144784
+Destination Port,0.35817897
+Init_Win_bytes_backward,0.3461686
+Fwd Packet Length Max,0.29252374
+Bwd Header Length,0.21172245
+Bwd Packet Length Mean,0.14075768
+Max Packet Length,0.10397273
+Init_Win_bytes_forward,0.0915576
+Total Length of Bwd Packets,0.089052424
+Avg Bwd Segment Size,0.08838685
+Packet Length Std,0.0767995
+Subflow Bwd Bytes,0.068700746
+Fwd Header Length,0.06785193
+Fwd Packet Length Std,0.062429693
+Packet Length Variance,0.048765823
+Flow IAT Min,0.044453945
+Packet Length Mean,0.033181794
+min_seg_size_forward,0.027928341

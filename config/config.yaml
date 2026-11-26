@@ -1,0 +1,156 @@
+# =============================================================================
+# Master Configuration - ML-Based Cyberattack Detection
+# =============================================================================
+# All hyperparameters, paths, and settings are centralized here for
+# reproducibility. Change values here instead of hardcoding in scripts.
+
+# Random seed for reproducibility across all experiments
+random_seed: 42
+
+# ---------------------------------------------------------------------------
+# Dataset Configuration
+# ---------------------------------------------------------------------------
+datasets:
+  cicids2017:
+    name: "CICIDS2017"
+    raw_dir: "data/raw/cicids2017"
+    # Label column name in the CSV files
+    label_column: "Label"
+    # Value that represents benign/normal traffic
+    benign_label: "BENIGN"
+    description: "Canadian Institute for Cybersecurity IDS 2017"
+
+  unsw_nb15:
+    name: "UNSW-NB15"
+    raw_dir: "data/raw/unsw_nb15"
+    label_column: "label"
+    attack_cat_column: "attack_cat"
+    benign_label: 0
+    description: "University of New South Wales Network-Based 2015"
+
+  nsl_kdd:
+    name: "NSL-KDD"
+    raw_dir: "data/raw/nsl_kdd"
+    label_column: "label"
+    benign_label: "normal"
+    description: "NSL-KDD (improved KDD Cup 99)"
+
+# ---------------------------------------------------------------------------
+# Preprocessing
+# ---------------------------------------------------------------------------
+preprocessing:
+  # Train/test split ratio
+  test_size: 0.2
+  # Validation split (from training set)
+  val_size: 0.1
+  # Normalization method: "standard" (z-score) or "minmax" (0-1)
+  scaler: "standard"
+  # Handle class imbalance
+  smote:
+    enabled: true
+    # Only apply SMOTE to training data, never to test/val
+    sampling_strategy: "auto"
+  # Drop features with more than this fraction of missing values
+  max_missing_ratio: 0.5
+  # Maximum number of samples per dataset (null = use all)
+  max_samples: null
+
+# ---------------------------------------------------------------------------
+# Model Hyperparameters
+# ---------------------------------------------------------------------------
+models:
+  random_forest:
+    n_estimators: 200
+    max_depth: 20
+    min_samples_split: 5
+    min_samples_leaf: 2
+    n_jobs: -1
+
+  xgboost:
+    n_estimators: 200
+    max_depth: 8
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    n_jobs: -1
+
+  svm:
+    kernel: "rbf"
+    C: 1.0
+    gamma: "scale"
+    # SVM is slow on large datasets; subsample if needed
+    max_train_samples: 50000
+
+  mlp:
+    hidden_layers: [128, 64, 32]
+    dropout: 0.3
+    learning_rate: 0.001
+    batch_size: 256
+    epochs: 50
+    early_stopping_patience: 5
+
+  autoencoder:
+    # Architecture: input -> encoder -> bottleneck -> decoder -> input
+    encoder_layers: [64, 32]
+    bottleneck_dim: 16
+    dropout: 0.2
+    learning_rate: 0.001
+    batch_size: 256
+    epochs: 50
+    early_stopping_patience: 5
+    # Percentile of reconstruction error on validation set to set threshold
+    threshold_percentile: 95
+
+  ensemble:
+    # Which models to include in the voting ensemble
+    base_models: ["random_forest", "xgboost", "mlp"]
+    voting: "soft"
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+evaluation:
+  # Metrics to compute
+  metrics: ["accuracy", "precision", "recall", "f1", "roc_auc"]
+  # For multi-class, averaging strategy
+  average: "weighted"
+  # Number of CV folds for within-dataset evaluation
+  cv_folds: 5
+
+# ---------------------------------------------------------------------------
+# Adversarial Robustness (IBM ART)
+# ---------------------------------------------------------------------------
+adversarial:
+  # Attack methods to test
+  attacks:
+    fgsm:
+      eps: 0.1
+    pgd:
+      eps: 0.1
+      eps_step: 0.01
+      max_iter: 40
+  # Number of test samples to attack (adversarial generation is slow)
+  max_attack_samples: 5000
+  # Whether to run adversarial training as a defense
+  adversarial_training: true
+
+# ---------------------------------------------------------------------------
+# Explainability (SHAP)
+# ---------------------------------------------------------------------------
+explainability:
+  # Max samples for SHAP computation (KernelSHAP is slow)
+  max_shap_samples: 1000
+  # Max samples for background dataset
+  max_background_samples: 100
+  # Number of top features to display
+  top_features: 20
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+  processed_data: "data/processed"
+  adversarial_data: "data/adversarial"
+  models: "results/models"
+  figures: "results/figures"
+  tables: "results/tables"

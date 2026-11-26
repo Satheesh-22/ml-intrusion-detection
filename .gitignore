@@ -1,0 +1,40 @@
+# Data files (too large for git)
+data/raw/
+data/processed/
+data/adversarial/
+
+# Trained models (nested in subdirectories)
+results/models/
+results/logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Claude Code internal files
+.claude/

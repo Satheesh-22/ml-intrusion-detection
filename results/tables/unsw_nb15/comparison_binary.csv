@@ -1,0 +1,7 @@
+,accuracy,precision,recall,f1,roc_auc,training_time
+xgboost,1.0,1.0,1.0,1.0,1.0,
+mlp,1.0,1.0,1.0,1.0,1.0,
+ensemble,1.0,1.0,1.0,1.0,1.0,0.0
+random_forest,0.9999,0.9999,0.9999,0.9999,1.0,
+svm,0.9866,0.9866,0.9866,0.9866,0.9988,
+autoencoder,0.968,0.9693,0.968,0.9681,0.9901,
